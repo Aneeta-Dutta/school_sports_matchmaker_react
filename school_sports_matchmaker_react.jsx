@@ -91,16 +91,16 @@ export default function App() {
 
   // Quiz (10 questions)
   const quizQuestions = [
-    { q: "How many players are on a standard soccer team on the field?", a: ["9","10","11","12"], correct: 2 },
-    { q: "How long is a standard professional basketball game (quarters)?", a: ["4x12 min","4x10 min","2x20 min","4x8 min"], correct: 0 },
-    { q: "How many players play in a doubles tennis match for one side?", a: ["1","2","3","4"], correct: 1 },
-    { q: "In football (soccer), what is awarded for a handball inside the penalty area?", a: ["Corner","Indirect free kick","Penalty","Goal kick"], correct: 2 },
-    { q: "How many bases are there in baseball?", a: ["3","4","2","5"], correct: 1 },
-    { q: "In volleyball, how many points to normally win a set (most common)?", a: ["15","21","25","30"], correct: 2 },
-    { q: "How long is an Olympic swimming pool (long course)?", a: ["25m","50m","100m","200m"], correct: 1 },
-    { q: "What is a 'hat-trick' in soccer?", a: ["Three assists","Three goals by one player","Three fouls","Three saves"], correct: 1 },
-    { q: "In chess, which piece moves in an L-shape?", a: ["Bishop","Knight","Rook","Queen"], correct: 1 },
-    { q: "How many players on the court for one team in basketball?", a: ["5","6","7","4"], correct: 0 }
+    { q: "How many players are on a standard soccer team on the field?", a: ["9", "10", "11", "12"], correct: 2 },
+    { q: "How long is a standard professional basketball game (quarters)?", a: ["4x12 min", "4x10 min", "2x20 min", "4x8 min"], correct: 0 },
+    { q: "How many players play in a doubles tennis match for one side?", a: ["1", "2", "3", "4"], correct: 1 },
+    { q: "In football (soccer), what is awarded for a handball inside the penalty area?", a: ["Corner", "Indirect free kick", "Penalty", "Goal kick"], correct: 2 },
+    { q: "How many bases are there in baseball?", a: ["3", "4", "2", "5"], correct: 1 },
+    { q: "In volleyball, how many points to normally win a set (most common)?", a: ["15", "21", "25", "30"], correct: 2 },
+    { q: "How long is an Olympic swimming pool (long course)?", a: ["25m", "50m", "100m", "200m"], correct: 1 },
+    { q: "What is a 'hat-trick' in soccer?", a: ["Three assists", "Three goals by one player", "Three fouls", "Three saves"], correct: 1 },
+    { q: "In chess, which piece moves in an L-shape?", a: ["Bishop", "Knight", "Rook", "Queen"], correct: 1 },
+    { q: "How many players on the court for one team in basketball?", a: ["5", "6", "7", "4"], correct: 0 }
   ];
 
   const takeQuiz = (answers) => {
@@ -190,10 +190,10 @@ function Auth({ signup, login }) {
   const [p, setP] = useState("");
   return (
     <div className="flex gap-2">
-      <input className="border p-1" placeholder="username" value={u} onChange={e=>setU(e.target.value)} />
-      <input className="border p-1" placeholder="password" value={p} onChange={e=>setP(e.target.value)} />
-      <button className="px-2 py-1 bg-green-500 text-white rounded" onClick={()=>signup(u,p)}>Sign up</button>
-      <button className="px-2 py-1 bg-blue-600 text-white rounded" onClick={()=>login(u,p)}>Login</button>
+      <input className="border p-1" placeholder="username" value={u} onChange={e => setU(e.target.value)} />
+      <input className="border p-1" placeholder="password" value={p} onChange={e => setP(e.target.value)} />
+      <button className="px-2 py-1 bg-green-500 text-white rounded" onClick={() => signup(u, p)}>Sign up</button>
+      <button className="px-2 py-1 bg-blue-600 text-white rounded" onClick={() => login(u, p)}>Login</button>
     </div>
   );
 }
@@ -209,39 +209,39 @@ function Marketplace({ teams, openMatches, postOpenMatch, acceptMatch, currentUs
     <div className="p-4 border rounded">
       <h2 className="font-semibold">Match Marketplace</h2>
       <div className="mt-3 grid grid-cols-1 md:grid-cols-3 gap-2">
-        <select className="border p-1" value={teamId} onChange={e=>setTeamId(e.target.value)}>
+        <select className="border p-1" value={teamId} onChange={e => setTeamId(e.target.value)}>
           <option value="">Select your team</option>
-          {teams.map(t=> <option key={t.id} value={t.id}>{t.name} - {t.school}</option>)}
+          {teams.map(t => <option key={t.id} value={t.id}>{t.name} - {t.school}</option>)}
         </select>
-        <input className="border p-1" type="date" value={date} onChange={e=>setDate(e.target.value)} />
-        <input className="border p-1" type="time" value={time} onChange={e=>setTime(e.target.value)} />
+        <input className="border p-1" type="date" value={date} onChange={e => setDate(e.target.value)} />
+        <input className="border p-1" type="time" value={time} onChange={e => setTime(e.target.value)} />
       </div>
       <div className="mt-2 flex gap-2">
-        <input className="flex-1 border p-1" placeholder="Venue" value={venue} onChange={e=>setVenue(e.target.value)} />
-        <input className="flex-1 border p-1" placeholder="Notes" value={notes} onChange={e=>setNotes(e.target.value)} />
-        <button className="px-3 bg-indigo-600 text-white rounded" onClick={()=>{
-          if(!currentUser) return alert('Login required');
-          if(!teamId||!date||!time||!venue) return alert('Fill fields');
-          postOpenMatch(teamId,date,time,venue,notes);
+        <input className="flex-1 border p-1" placeholder="Venue" value={venue} onChange={e => setVenue(e.target.value)} />
+        <input className="flex-1 border p-1" placeholder="Notes" value={notes} onChange={e => setNotes(e.target.value)} />
+        <button className="px-3 bg-indigo-600 text-white rounded" onClick={() => {
+          if (!currentUser) return alert('Login required');
+          if (!teamId || !date || !time || !venue) return alert('Fill fields');
+          postOpenMatch(teamId, date, time, venue, notes);
           setDate(''); setTime(''); setVenue(''); setNotes('');
         }}>Post</button>
       </div>
 
       <div className="mt-4">
         <h3 className="font-medium">Open Match Requests</h3>
-        {openMatches.length===0 && <div className="text-sm">No open matches</div>}
+        {openMatches.length === 0 && <div className="text-sm">No open matches</div>}
         <ul className="space-y-2 mt-2">
-          {openMatches.map(m=> (
+          {openMatches.map(m => (
             <li key={m.id} className="p-2 border rounded flex justify-between items-center">
               <div>
-                <div className="font-semibold">{teams.find(t=>t.id===m.teamId)?.name || 'Unknown'}</div>
+                <div className="font-semibold">{teams.find(t => t.id === m.teamId)?.name || 'Unknown'}</div>
                 <div className="text-sm">{m.date} {m.time} @ {m.venue}</div>
                 <div className="text-xs">{m.notes}</div>
               </div>
               <div className="flex gap-2">
-                <select className="border p-1" onChange={(e)=>{ const acceptId = e.target.value; if(acceptId) acceptMatch(m.id, acceptId); }}>
+                <select className="border p-1" onChange={(e) => { const acceptId = e.target.value; if (acceptId) acceptMatch(m.id, acceptId); }}>
                   <option value="">Accept as...</option>
-                  {teams.map(t=> <option key={t.id} value={t.id}>{t.name}</option>)}
+                  {teams.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
                 </select>
               </div>
             </li>
@@ -252,44 +252,44 @@ function Marketplace({ teams, openMatches, postOpenMatch, acceptMatch, currentUs
   );
 }
 
-function TeamRegistry({ teams, createTeam, players, addPlayer, currentUser }){
-  const [name,setName]=useState("");
-  const [school,setSchool]=useState("");
-  const [selTeam,setSelTeam]=useState("");
-  const [pname,setPname]=useState("");
-  const [pos,setPos]=useState("");
-  const [jersey,setJersey]=useState("");
+function TeamRegistry({ teams, createTeam, players, addPlayer, currentUser }) {
+  const [name, setName] = useState("");
+  const [school, setSchool] = useState("");
+  const [selTeam, setSelTeam] = useState("");
+  const [pname, setPname] = useState("");
+  const [pos, setPos] = useState("");
+  const [jersey, setJersey] = useState("");
   return (
     <div className="p-4 border rounded">
       <h2 className="font-semibold">Teams & Players</h2>
       <div className="mt-2 grid grid-cols-1 md:grid-cols-3 gap-2">
-        <input className="border p-1" placeholder="Team name" value={name} onChange={e=>setName(e.target.value)} />
-        <input className="border p-1" placeholder="School" value={school} onChange={e=>setSchool(e.target.value)} />
-        <button className="px-3 bg-green-600 text-white rounded" onClick={()=>{ if(!currentUser) return alert('Login'); if(!name||!school) return alert('fill'); createTeam(name,school); setName(''); setSchool('');}}>Create Team</button>
+        <input className="border p-1" placeholder="Team name" value={name} onChange={e => setName(e.target.value)} />
+        <input className="border p-1" placeholder="School" value={school} onChange={e => setSchool(e.target.value)} />
+        <button className="px-3 bg-green-600 text-white rounded" onClick={() => { if (!currentUser) return alert('Login'); if (!name || !school) return alert('fill'); createTeam(name, school); setName(''); setSchool(''); }}>Create Team</button>
       </div>
 
       <div className="mt-4">
         <h3 className="font-medium">Add Player</h3>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-2 mt-2">
-          <select className="border p-1" value={selTeam} onChange={e=>setSelTeam(e.target.value)}>
+          <select className="border p-1" value={selTeam} onChange={e => setSelTeam(e.target.value)}>
             <option value="">Select team</option>
-            {teams.map(t=> <option key={t.id} value={t.id}>{t.name}</option>)}
+            {teams.map(t => <option key={t.id} value={t.id}>{t.name}</option>)}
           </select>
-          <input className="border p-1" placeholder="Player name" value={pname} onChange={e=>setPname(e.target.value)} />
-          <input className="border p-1" placeholder="Position" value={pos} onChange={e=>setPos(e.target.value)} />
+          <input className="border p-1" placeholder="Player name" value={pname} onChange={e => setPname(e.target.value)} />
+          <input className="border p-1" placeholder="Position" value={pos} onChange={e => setPos(e.target.value)} />
           <div className="flex gap-2">
-            <input className="border p-1" placeholder="Jersey#" value={jersey} onChange={e=>setJersey(e.target.value)} />
-            <button className="px-3 bg-indigo-600 text-white rounded" onClick={()=>{ if(!selTeam||!pname) return alert('select team & name'); addPlayer(selTeam,pname,pos,jersey); setPname(''); setPos(''); setJersey('');}}>Add</button>
+            <input className="border p-1" placeholder="Jersey#" value={jersey} onChange={e => setJersey(e.target.value)} />
+            <button className="px-3 bg-indigo-600 text-white rounded" onClick={() => { if (!selTeam || !pname) return alert('select team & name'); addPlayer(selTeam, pname, pos, jersey); setPname(''); setPos(''); setJersey(''); }}>Add</button>
           </div>
         </div>
 
         <div className="mt-3">
           <h4 className="font-medium">Teams</h4>
           <ul className="space-y-2 mt-2">
-            {teams.map(t=> (
+            {teams.map(t => (
               <li key={t.id} className="p-2 border rounded">
                 <div className="font-semibold">{t.name} - {t.school}</div>
-                <div className="text-sm">Players: {players.filter(p=>p.teamId===t.id).length}</div>
+                <div className="text-sm">Players: {players.filter(p => p.teamId === t.id).length}</div>
               </li>
             ))}
           </ul>
@@ -299,7 +299,7 @@ function TeamRegistry({ teams, createTeam, players, addPlayer, currentUser }){
   );
 }
 
-function HistoryAndDashboard({ teams, history, recordResult, teamSummary, players }){
+function HistoryAndDashboard({ teams, history, recordResult, teamSummary, players }) {
   const [sel, setSel] = useState("");
   const [homeScore, setHomeScore] = useState(0);
   const [awayScore, setAwayScore] = useState(0);
@@ -309,24 +309,24 @@ function HistoryAndDashboard({ teams, history, recordResult, teamSummary, player
       <div className="mt-3">
         <h3 className="font-medium">Record Result</h3>
         <div className="flex gap-2 mt-2">
-          <select className="border p-1" value={sel} onChange={e=>setSel(e.target.value)}>
+          <select className="border p-1" value={sel} onChange={e => setSel(e.target.value)}>
             <option value="">Select match</option>
-            {history.map(h=> (
-              <option key={h.id} value={h.id}>{teams.find(t=>t.id===h.homeTeamId)?.name || 'Unknown'} vs {teams.find(t=>t.id===h.awayTeamId)?.name || 'Unknown'} on {h.date}</option>
+            {history.map(h => (
+              <option key={h.id} value={h.id}>{teams.find(t => t.id === h.homeTeamId)?.name || 'Unknown'} vs {teams.find(t => t.id === h.awayTeamId)?.name || 'Unknown'} on {h.date}</option>
             ))}
           </select>
-          <input className="border p-1 w-16" type="number" value={homeScore} onChange={e=>setHomeScore(Number(e.target.value))} />
-          <input className="border p-1 w-16" type="number" value={awayScore} onChange={e=>setAwayScore(Number(e.target.value))} />
-          <button className="px-2 bg-blue-600 text-white rounded" onClick={()=>{ if(!sel) return alert('select match'); recordResult(Number(sel), Number(homeScore), Number(awayScore)); setSel('');}}>Save</button>
+          <input className="border p-1 w-16" type="number" value={homeScore} onChange={e => setHomeScore(Number(e.target.value))} />
+          <input className="border p-1 w-16" type="number" value={awayScore} onChange={e => setAwayScore(Number(e.target.value))} />
+          <button className="px-2 bg-blue-600 text-white rounded" onClick={() => { if (!sel) return alert('select match'); recordResult(Number(sel), Number(homeScore), Number(awayScore)); setSel(''); }}>Save</button>
         </div>
       </div>
 
       <div className="mt-4">
         <h3 className="font-medium">Season Logs</h3>
         <ul className="space-y-2 mt-2">
-          {history.map(h=> (
+          {history.map(h => (
             <li key={h.id} className="p-2 border rounded">
-              <div className="font-semibold">{teams.find(t=>t.id===h.homeTeamId)?.name || 'Unknown'} vs {teams.find(t=>t.id===h.awayTeamId)?.name || 'Unknown'}</div>
+              <div className="font-semibold">{teams.find(t => t.id === h.homeTeamId)?.name || 'Unknown'} vs {teams.find(t => t.id === h.awayTeamId)?.name || 'Unknown'}</div>
               <div className="text-sm">{h.date} {h.time} @ {h.venue}</div>
               <div className="text-sm">Result: {h.result ? `${h.result.homeScore} - ${h.result.awayScore}` : 'Pending'}</div>
             </li>
@@ -337,13 +337,13 @@ function HistoryAndDashboard({ teams, history, recordResult, teamSummary, player
       <div className="mt-4">
         <h3 className="font-medium">Team Summaries</h3>
         <ul className="space-y-2 mt-2">
-          {teams.map(t=> {
+          {teams.map(t => {
             const s = teamSummary(t.id);
             return (
               <li key={t.id} className="p-2 border rounded">
                 <div className="font-semibold">{t.name}</div>
                 <div className="text-sm">Played: {s.matchesPlayed} | W: {s.wins} L: {s.losses} D: {s.draws}</div>
-                <div className="text-xs">Players: {players.filter(p=>p.teamId===t.id).map(p=>p.playerName).join(', ')}</div>
+                <div className="text-xs">Players: {players.filter(p => p.teamId === t.id).map(p => p.playerName).join(', ')}</div>
               </li>
             );
           })}
@@ -353,15 +353,15 @@ function HistoryAndDashboard({ teams, history, recordResult, teamSummary, player
   );
 }
 
-function PlayerDirectory({ players, teams }){
+function PlayerDirectory({ players, teams }) {
   return (
     <div className="p-4 border rounded">
       <h2 className="font-semibold">Player Registry</h2>
       <ul className="mt-2 space-y-2">
-        {players.map(p=> (
+        {players.map(p => (
           <li key={p.id} className="p-2 border rounded">
             <div className="font-semibold">{p.playerName} ({p.position})</div>
-            <div className="text-sm">Team: {teams.find(t=>t.id===p.teamId)?.name || 'Unknown'} | Jersey: {p.jersey}</div>
+            <div className="text-sm">Team: {teams.find(t => t.id === p.teamId)?.name || 'Unknown'} | Jersey: {p.jersey}</div>
           </li>
         ))}
       </ul>
@@ -369,7 +369,7 @@ function PlayerDirectory({ players, teams }){
   );
 }
 
-function Quiz({ questions, takeQuiz, currentUser }){
+function Quiz({ questions, takeQuiz, currentUser }) {
   const [answers, setAnswers] = useState(Array(questions.length).fill(null));
   return (
     <div className="p-4 border rounded">
@@ -382,7 +382,7 @@ function Quiz({ questions, takeQuiz, currentUser }){
             <div className="flex gap-2 flex-wrap">
               {q.a.map((opt, j) => (
                 <label key={j} className="text-sm">
-                  <input type="radio" name={`q${i}`} checked={answers[i]===j} onChange={()=>{ const c = [...answers]; c[i]=j; setAnswers(c); }} /> {opt}
+                  <input type="radio" name={`q${i}`} checked={answers[i] === j} onChange={() => { const c = [...answers]; c[i] = j; setAnswers(c); }} /> {opt}
                 </label>
               ))}
             </div>
@@ -390,20 +390,20 @@ function Quiz({ questions, takeQuiz, currentUser }){
         ))}
       </ol>
       <div className="mt-3">
-        <button className="px-3 py-1 bg-indigo-600 text-white rounded" onClick={()=>{ if(answers.some(a=>a===null)) return alert('Answer all questions'); takeQuiz(answers); setAnswers(Array(questions.length).fill(null)); }}>Submit Quiz</button>
+        <button className="px-3 py-1 bg-indigo-600 text-white rounded" onClick={() => { if (answers.some(a => a === null)) return alert('Answer all questions'); takeQuiz(answers); setAnswers(Array(questions.length).fill(null)); }}>Submit Quiz</button>
       </div>
     </div>
   );
 }
 
-function QuizRecords({ quizRecords, users }){
+function QuizRecords({ quizRecords, users }) {
   return (
     <div className="p-4 border rounded">
       <h3 className="font-medium">Quiz Records</h3>
       <ul className="mt-2 space-y-2 text-sm">
-        {quizRecords.map(r=> (
+        {quizRecords.map(r => (
           <li key={r.id} className="border p-2 rounded">
-            <div>{users.find(u=>u.id===r.userId)?.username || 'Unknown'} scored {r.score}/{r.outOf}</div>
+            <div>{users.find(u => u.id === r.userId)?.username || 'Unknown'} scored {r.score}/{r.outOf}</div>
             <div className="text-xs">{new Date(r.date).toLocaleString()}</div>
           </li>
         ))}
